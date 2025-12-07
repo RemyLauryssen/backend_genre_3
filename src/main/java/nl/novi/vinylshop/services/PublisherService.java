@@ -13,6 +13,7 @@ import java.util.Optional;
 public class PublisherService{
 
     private final PublisherRepository publisherRepository;
+    private final PublisherDTOMapper publisherDTOMapper;
 
     public PublisherService(PublisherRepository publisherRepository) {
         this.publisherRepository = publisherRepository;
