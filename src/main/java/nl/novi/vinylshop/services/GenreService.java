@@ -25,20 +25,20 @@ public class GenreService {
 
 
     public List<GenreResponseDTO> findAllGenres() {
-        return genreDTOMapper.mapToDto(genreRepository.findAll());
+        return genreDTOMapper.mapToDTO(genreRepository.findAll());
     }
 
 
     public GenreResponseDTO findGenreById(Long id) throws EntityNotFoundException {
         GenreEntity genreEntity = getGenreEntity(id);
-        return genreDTOMapper.mapToDto(genreEntity);
+        return genreDTOMapper.mapToDTO(genreEntity);
     }
 
 
     public GenreResponseDTO createGenre(GenreRequestDTO genreDTO) {
         GenreEntity genreEntity = genreDTOMapper.mapToEntity(genreDTO);
         genreEntity = genreRepository.save(genreEntity);
-        return genreDTOMapper.mapToDto(genreEntity);
+        return genreDTOMapper.mapToDTO(genreEntity);
     }
 
 
@@ -49,7 +49,7 @@ public class GenreService {
         existingGenreEntity.setDescription(requestDto.getDescription());
 
         existingGenreEntity = genreRepository.save(existingGenreEntity);
-        return genreDTOMapper.mapToDto(existingGenreEntity);
+        return genreDTOMapper.mapToDTO(existingGenreEntity);
     }
 
     private GenreEntity getGenreEntity(Long id) {
@@ -63,8 +63,6 @@ public class GenreService {
 
     private GenreEntity getGenreById(Long id){
         Optional<GenreEntity> genreEntityOptional = genreRepository.findById(id);
-
-//        Een if-statement waar je expliciet de Optional.isPresent() of Optional.isEmpty() checkt, is één variant om met de optional om te gaan.
         return genreEntityOptional.orElse(null);
     }
 }

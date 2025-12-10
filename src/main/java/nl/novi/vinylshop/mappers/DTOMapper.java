@@ -5,9 +5,9 @@ import nl.novi.vinylshop.entities.BaseEntity;
 import java.util.List;
 
 public interface DTOMapper<RESPONSE, REQUEST , T extends BaseEntity> {
-    RESPONSE mapToDto(T model);
+    RESPONSE mapToDTO(T model);
 
-    List<RESPONSE> mapToDto(List<T> models);
+    List<RESPONSE> mapToDTO(List<T> models);
 
     T mapToEntity(REQUEST genreModel);
 }

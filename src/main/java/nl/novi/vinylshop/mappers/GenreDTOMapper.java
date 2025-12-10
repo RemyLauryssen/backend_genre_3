@@ -12,7 +12,7 @@ import java.util.List;
 public class GenreDTOMapper implements DTOMapper<GenreResponseDTO, GenreRequestDTO, GenreEntity> {
 
     @Override
-    public GenreResponseDTO mapToDto(GenreEntity model) {
+    public GenreResponseDTO mapToDTO(GenreEntity model) {
         var result = new GenreResponseDTO();
         result.setId(model.getId());
         result.setName(model.getName());
@@ -21,10 +21,10 @@ public class GenreDTOMapper implements DTOMapper<GenreResponseDTO, GenreRequestD
     }
 
     @Override
-    public List<GenreResponseDTO> mapToDto(List<GenreEntity> models) {
+    public List<GenreResponseDTO> mapToDTO(List<GenreEntity> models) {
         var result = new ArrayList<GenreResponseDTO>();
         for (GenreEntity model : models) {
-            result.add(mapToDto(model));
+            result.add(mapToDTO(model));
         }
         return result;
     }
@@ -36,8 +36,4 @@ public class GenreDTOMapper implements DTOMapper<GenreResponseDTO, GenreRequestD
         result.setDescription(genreModel.getDescription());
         return result;
     }
-
-
-
-
 }

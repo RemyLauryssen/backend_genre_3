@@ -11,24 +11,23 @@ public abstract class BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "created_date", updatable = false)
-    private LocalDateTime createDate;
+    @Column(name = "date_created", updatable = false)
+    private LocalDateTime dateCreated;
 
-    @Column(name = "edited_date")
-    private LocalDateTime editDate;
+    @Column(name = "date_edited")
+    private LocalDateTime dateEdited;
 
     @PrePersist
     protected void onCreate() {
-        createDate = LocalDateTime.now();
-        editDate = createDate;
+        dateCreated = LocalDateTime.now();
+        dateEdited = dateCreated;
     }
 
     @PreUpdate
     protected void onUpdate() {
-        editDate = LocalDateTime.now();
+        dateEdited = LocalDateTime.now();
     }
 
-    // Getters en Setters
     public Long getId() {
         return id;
     }
@@ -37,19 +36,19 @@ public abstract class BaseEntity {
         this.id = id;
     }
 
-    public LocalDateTime getCreateDate() {
-        return createDate;
+    public LocalDateTime getDateCreated() {
+        return dateCreated;
     }
 
-    public void setCreateDate(LocalDateTime createDate) {
-        this.createDate = createDate;
+    public void setDateCreated(LocalDateTime dateCreated) {
+        this.dateCreated = dateCreated;
     }
 
-    public LocalDateTime getEditDate() {
-        return editDate;
+    public LocalDateTime getDateEdited() {
+        return dateEdited;
     }
 
-    public void setEditDate(LocalDateTime editDate) {
-        this.editDate = editDate;
+    public void setDateEdited(LocalDateTime dateEdited) {
+        this.dateEdited = dateEdited;
     }
 }

@@ -12,7 +12,7 @@ import java.util.List;
 public class PublisherDTOMapper implements DTOMapper<PublisherResponseDTO, PublisherRequestDTO, PublisherEntity> {
 
     @Override
-    public PublisherResponseDTO mapToDto(PublisherEntity model) {
+    public PublisherResponseDTO mapToDTO(PublisherEntity model) {
         var result = new PublisherResponseDTO();
         result.setId(model.getId());
         result.setName(model.getName());
@@ -22,10 +22,10 @@ public class PublisherDTOMapper implements DTOMapper<PublisherResponseDTO, Publi
     }
 
     @Override
-    public List<PublisherResponseDTO> mapToDto(List<PublisherEntity> models) {
+    public List<PublisherResponseDTO> mapToDTO(List<PublisherEntity> models) {
         var result = new ArrayList<PublisherResponseDTO>();
         for (PublisherEntity model : models) {
-            result.add(mapToDto(model));
+            result.add(mapToDTO(model));
         }
         return result;
     }
